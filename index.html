@@ -46,14 +46,11 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
-    .titanium-hero {
-      background:
-        radial-gradient(120% 120% at 100% 0%, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.06) 38%, transparent 70%),
-        linear-gradient(160deg, #121B2E 0%, #0A0F1D 55%, #070B14 100%);
-      box-shadow:
-        0 28px 64px -22px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    .surface-panel {
+      background: linear-gradient(180deg, rgba(14, 20, 34, 0.88) 0%, rgba(8, 12, 22, 0.94) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .bet-card {
       position: relative;
       overflow: hidden;
@@ -104,38 +101,54 @@
 
   <main class="mx-auto max-w-6xl px-4 pb-28 pt-5 sm:px-6 md:pb-14">
 
-    <!-- Clean Titanium Bankroll Hero -->
-    <section class="titanium-hero relative mb-6 overflow-hidden rounded-3xl border border-white/[0.10] p-6 sm:p-8">
-      <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div class="flex items-center gap-3">
-            <span class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Bankroll</span>
-            <span id="heroNetBadge" class="rounded-full bg-white/[0.07] px-3 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10">$0.00</span>
+    <!-- Open Portfolio Header (Trading-Terminal Style) -->
+    <section class="relative mb-7 border-b border-white/[0.08] pb-6 pt-1 sm:pb-7">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <!-- Primary Balance -->
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Active Bankroll</span>
+            <span class="h-1 w-1 rounded-full bg-slate-600"></span>
+            <span id="heroNetBadge" class="inline-flex items-center rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-bold text-slate-200 tabular-nums">$0.00</span>
           </div>
-          <div id="heroBankroll" class="mt-2 font-mono text-5xl font-extrabold tracking-tight text-white sm:text-6xl leading-none">$989.77</div>
+          <div id="heroBankroll" class="mt-2 font-mono text-[2.75rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[3.5rem]">$982<span class="text-slate-400">.76</span></div>
         </div>
 
-        <!-- Clean 4-Column Stat Block -->
-        <div class="grid grid-cols-2 divide-x divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-void/55 backdrop-blur-md sm:grid-cols-4 sm:divide-y-0">
-          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Open Today</div>
-            <div id="statInPlay" class="mt-1 font-mono text-2xl font-extrabold text-amber-300 sm:text-3xl">$465</div>
-            <div id="statOpenCount" class="mt-1 font-mono text-xs font-bold text-slate-400">12 open</div>
+        <!-- Open Hairline KPI Strip -->
+        <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/[0.07] pt-5 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-white/[0.08] sm:border-t-0 sm:pt-0">
+          <div class="sm:pr-6">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+              <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+              Open Today
+            </div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="statInPlay" class="font-mono text-2xl font-extrabold tracking-tight text-amber-300 tabular-nums sm:text-[1.65rem]">0</span>
+              <span id="statOpenCount" class="font-mono text-xs font-semibold text-slate-400 tabular-nums">$0 wagered</span>
+            </div>
           </div>
-          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Record</div>
-            <div id="statRecord" class="mt-1 font-mono text-2xl font-extrabold text-white sm:text-3xl">5-3</div>
-            <div id="statWinPct" class="mt-1 font-mono text-xs font-bold text-emerald-400">62.5%</div>
+
+          <div class="sm:px-6">
+            <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Record</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="statRecord" class="font-mono text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-[1.65rem]">0-0</span>
+              <span id="statWinPct" class="font-mono text-xs font-bold text-emerald-400 tabular-nums">—</span>
+            </div>
           </div>
-          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">ROI</div>
-            <div id="statRoi" class="mt-1 font-mono text-2xl font-extrabold text-rose-400 sm:text-3xl">-3.5%</div>
-            <div id="statSettledCount" class="mt-1 font-mono text-xs font-bold text-slate-400">8 settled</div>
+
+          <div class="sm:px-6">
+            <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">ROI</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="statRoi" class="font-mono text-2xl font-extrabold tracking-tight text-cyan-300 tabular-nums sm:text-[1.65rem]">0.0%</span>
+              <span id="statSettledCount" class="font-mono text-xs font-semibold text-slate-400 tabular-nums">0 settled</span>
+            </div>
           </div>
-          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Reloads</div>
-            <div id="statBusts" class="mt-1 font-mono text-2xl font-extrabold text-emerald-400 sm:text-3xl">0</div>
-            <div class="mt-1 font-mono text-xs font-bold text-slate-400">Lost</div>
+
+          <div class="sm:pl-6">
+            <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Reloads</div>
+            <div class="mt-1.5 flex items-baseline gap-2">
+              <span id="statBusts" class="font-mono text-2xl font-extrabold tracking-tight text-emerald-400 tabular-nums sm:text-[1.65rem]">0</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">lost</span>
+            </div>
           </div>
         </div>
       </div>
@@ -145,10 +158,10 @@
     <section id="view-slate">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-start">
 
-        <!-- Sport Side Tab -->
-        <aside class="lg:sticky lg:top-20 lg:w-52 lg:shrink-0">
-          <div class="rounded-2xl border border-white/[0.08] bg-panel/90 p-2">
-            <div class="hidden px-2.5 pb-2 pt-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 lg:block">Sports</div>
+        <!-- Sport Side Rail -->
+        <aside class="lg:sticky lg:top-20 lg:w-48 lg:shrink-0">
+          <div class="lg:border-r lg:border-white/[0.07] lg:pr-4">
+            <div class="hidden px-2 pb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 lg:block">Sports</div>
             <div id="sportSideNav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar lg:flex-col lg:items-stretch lg:gap-1"></div>
           </div>
         </aside>
@@ -208,7 +221,7 @@
     <!-- ==================== TAB 3: PERFORMANCE ==================== -->
     <section id="view-performance" class="hidden space-y-5">
       <!-- Date-Based Continuous Bankroll Curve -->
-      <div class="titanium-hero rounded-3xl border border-white/[0.10] p-6">
+      <div class="surface-panel rounded-2xl border border-white/[0.08] p-5 sm:p-6">
         <div class="mb-4 flex items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold tracking-tight text-white">Bankroll Curve</h2>
           <div id="curveRangeSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-void/80 p-1">
@@ -224,7 +237,7 @@
       </div>
 
       <!-- Timeframe-Synced Highlights (Period Return, Best Win, Worst Loss) -->
-      <div id="simpleHighlightsCard" class="titanium-hero rounded-3xl border border-white/[0.10] p-6"></div>
+      <div id="simpleHighlightsCard" class="surface-panel rounded-2xl border border-white/[0.08] p-5 sm:p-6"></div>
     </section>
 
   </main>
@@ -374,7 +387,10 @@
       return TEAM_ASSETS[team] || { c1: '#38BDF8', c2: '#1E293B', logo: '' };
     }
 
-    function getGoogleStatsUrl(p) {
+    function getGoogleStatsUrl(p, isLiveSlate = false) {
+      if (isLiveSlate) {
+        return `https://www.google.com/search?q=${encodeURIComponent(`${p.away} vs ${p.home}`)}`;
+      }
       if (p.gameUrl && /^https?:\/\//i.test(p.gameUrl)) return p.gameUrl;
       const year = p.isoDate ? p.isoDate.slice(0, 4) : '2026';
       const query = `${p.away} vs ${p.home} ${p.sport} ${p.dateLabel} ${year} stats`;
@@ -383,20 +399,20 @@
 
     const EXTERNAL_ARROW_SVG = `<svg class="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`;
 
-    // Average game duration per sport + 20 minute buffer (runs 100% in browser, zero Gemini usage)
+    // Average regulation duration + 25m buffer per sport (runs 100% in browser, zero Gemini usage)
     const SPORT_DURATION_MINS = {
-      NFL: 212,    // 3h 12m avg + 20m
-      NCAAF: 215,  // 3h 15m avg + 20m
-      NBA: 155,    // 2h 15m avg + 20m
-      NCAAB: 145,  // 2h 05m avg + 20m
-      NHL: 165,    // 2h 25m avg + 20m
-      MLB: 180,    // 2h 40m avg + 20m
-      SOCCER: 135, // 1h 55m avg + 20m
-      TENNIS: 140, // 2h 00m avg + 20m
-      F1: 125,     // 1h 45m avg + 20m
-      UFC: 80,     // 1h 00m avg + 20m
-      BOXING: 80,  // 1h 00m avg + 20m
-      GOLF: 320    // 5h 00m avg + 20m
+      NFL:    215, // 3h 35m
+      NCAAF:  220, // 3h 40m
+      NBA:    160, // 2h 40m
+      NCAAB:  150, // 2h 30m
+      NHL:    165, // 2h 45m
+      MLB:    190, // 3h 10m
+      SOCCER: 135, // 2h 15m
+      TENNIS: 150, // 2h 30m
+      F1:     125, // 2h 05m
+      UFC:    80,  // 1h 20m
+      BOXING: 80,  // 1h 20m
+      GOLF:   325  // 5h 25m
     };
 
     function getSportDurationMs(sport) {
@@ -404,7 +420,7 @@
       return mins * 60000;
     }
 
-    // Dynamic LIVE / Countdown / DONE status pill based on real-time clock vs startIso
+    // Dynamic LIVE / Countdown / FINISHED status pill based on real-time clock vs startIso
     function getLiveStatusBadge(p) {
       const now = Date.now();
       const start = new Date(p.startIso).getTime();
@@ -544,15 +560,22 @@
     }
 
     function renderHero(m) {
-      document.getElementById('heroBankroll').textContent = fmtMoney(m.activeBankroll);
+      const formatted = fmtMoney(m.activeBankroll);
+      const dotIdx = formatted.lastIndexOf('.');
+      if (dotIdx !== -1) {
+        document.getElementById('heroBankroll').innerHTML = `${formatted.slice(0, dotIdx)}<span class="text-slate-400">${formatted.slice(dotIdx)}</span>`;
+      } else {
+        document.getElementById('heroBankroll').textContent = formatted;
+      }
+
       const badge = document.getElementById('heroNetBadge');
       badge.textContent = fmtMoney(m.trueNetPL, true);
       if (m.trueNetPL > 0.004) {
-        badge.className = 'rounded-full bg-emerald-500/15 px-3 py-0.5 font-mono text-xs font-bold text-emerald-300 ring-1 ring-inset ring-emerald-500/30';
+        badge.className = 'inline-flex items-center rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-bold text-emerald-300 ring-1 ring-inset ring-emerald-500/25 tabular-nums';
       } else if (m.trueNetPL < -0.004) {
-        badge.className = 'rounded-full bg-rose-500/15 px-3 py-0.5 font-mono text-xs font-bold text-rose-300 ring-1 ring-inset ring-rose-500/30';
+        badge.className = 'inline-flex items-center rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-300 ring-1 ring-inset ring-rose-500/25 tabular-nums';
       } else {
-        badge.className = 'rounded-full bg-white/[0.07] px-3 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10';
+        badge.className = 'inline-flex items-center rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10 tabular-nums';
       }
 
       document.getElementById('statInPlay').textContent = `${m.pending}`;
@@ -561,16 +584,16 @@
       document.getElementById('statRecord').textContent = `${m.wins}-${m.losses}`;
       const wpEl = document.getElementById('statWinPct');
       wpEl.textContent = m.winRate === null ? '—' : `${m.winRate.toFixed(1)}%`;
-      wpEl.className = `mt-1 font-mono text-xs font-bold ${m.winRate !== null && m.winRate >= 50 ? 'text-emerald-400' : 'text-slate-400'}`;
+      wpEl.className = `font-mono text-xs font-bold tabular-nums ${m.winRate !== null && m.winRate >= 50 ? 'text-emerald-400' : 'text-slate-400'}`;
 
       const roiEl = document.getElementById('statRoi');
       roiEl.textContent = `${m.roi > 0 ? '+' : ''}${m.roi.toFixed(1)}%`;
-      roiEl.className = `mt-1 font-mono text-2xl font-extrabold sm:text-3xl ${m.roi > 0.04 ? 'text-emerald-400' : m.roi < -0.04 ? 'text-rose-400' : 'text-cyan-300'}`;
+      roiEl.className = `font-mono text-2xl font-extrabold tracking-tight tabular-nums sm:text-[1.65rem] ${m.roi > 0.04 ? 'text-emerald-400' : m.roi < -0.04 ? 'text-rose-400' : 'text-cyan-300'}`;
       document.getElementById('statSettledCount').textContent = `${m.graded} settled`;
 
       const bustsEl = document.getElementById('statBusts');
       bustsEl.textContent = String(m.bankrollsLost);
-      bustsEl.className = `mt-1 font-mono text-2xl font-extrabold sm:text-3xl ${m.bankrollsLost > 0 ? 'text-rose-400' : 'text-emerald-400'}`;
+      bustsEl.className = `font-mono text-2xl font-extrabold tracking-tight tabular-nums sm:text-[1.65rem] ${m.bankrollsLost > 0 ? 'text-rose-400' : 'text-emerald-400'}`;
     }
 
     function renderSportSideNav() {
@@ -640,7 +663,7 @@
         const isAway = p.pick === p.away;
         const profit = calcProfit(p.odds, p.stake);
         const retPct = calcReturnPct(p.odds);
-        const statsUrl = getGoogleStatsUrl(p);
+        const statsUrl = getGoogleStatsUrl(p, true);
 
         const cardBg = `
           radial-gradient(110% 110% at 95% 25%, ${hexToRgba(asset.c1, 0.34)} 0%, ${hexToRgba(asset.c2, 0.18)} 48%, rgba(10, 15, 28, 0.96) 100%),
