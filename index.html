@@ -98,23 +98,7 @@
         <button type="button" data-tab="performance" class="desk-tab rounded-full px-4 py-1.5 text-xs font-bold transition">Performance</button>
       </nav>
 
-      <!-- Compact Send Menu -->
-      <div class="relative shrink-0">
-        <button id="sendBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-bold text-slate-100 transition hover:bg-white/[0.11] active:scale-95">
-          <i data-lucide="share" class="h-3.5 w-3.5 text-emerald-400"></i>
-          <span>Send</span>
-        </button>
-        <div id="sendMenu" class="absolute right-0 mt-2 hidden w-48 rounded-2xl border border-white/10 bg-card p-1.5 shadow-2xl">
-          <button id="copyTextBtn" type="button" class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.07]">
-            <i data-lucide="copy" class="h-3.5 w-3.5 text-cyan-400"></i>
-            <span>Copy Scorecard</span>
-          </button>
-          <button id="downloadFileBtn" type="button" class="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-slate-200 transition hover:bg-white/[0.07]">
-            <i data-lucide="download" class="h-3.5 w-3.5 text-emerald-400"></i>
-            <span>Download HTML</span>
-          </button>
-        </div>
-      </div>
+
     </div>
   </header>
 
@@ -134,7 +118,7 @@
         <!-- Clean 4-Column Stat Block -->
         <div class="grid grid-cols-2 divide-x divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-void/55 backdrop-blur-md sm:grid-cols-4 sm:divide-y-0">
           <div class="px-5 py-4">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">In Play</div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Open Today</div>
             <div id="statInPlay" class="mt-1 font-mono text-2xl font-extrabold text-amber-300 sm:text-3xl">$465</div>
             <div id="statOpenCount" class="mt-1 font-mono text-xs font-bold text-slate-400">12 open</div>
           </div>
@@ -172,9 +156,15 @@
         <!-- Main Picks Column -->
         <div class="min-w-0 flex-1 space-y-4">
           <div class="flex items-center justify-between gap-2.5">
-            <div class="relative flex-1 max-w-xs">
-              <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
-              <input id="slateSearch" type="text" placeholder="Search team..." class="h-10 w-full rounded-xl border border-white/[0.08] bg-panel pl-10 pr-3 text-sm font-medium text-slate-100 placeholder-slate-500 focus:border-emerald-400/50 focus:outline-none" />
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div id="slateViewSegment" class="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-panel p-1 shrink-0">
+                <button type="button" data-view="upcoming" id="btnViewUpcoming" class="slate-view-btn rounded-lg px-3 py-1.5 text-xs font-extrabold transition">Live &amp; Upcoming (0)</button>
+                <button type="button" data-view="finished" id="btnViewFinished" class="slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold transition">Finished (0)</button>
+              </div>
+              <div class="relative flex-1 min-w-[160px] max-w-xs">
+                <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+                <input id="slateSearch" type="text" placeholder="Search team..." class="h-10 w-full rounded-xl border border-white/[0.08] bg-panel pl-10 pr-3 text-sm font-medium text-slate-100 placeholder-slate-500 focus:border-emerald-400/50 focus:outline-none" />
+              </div>
             </div>
 
             <div class="relative shrink-0">
@@ -199,7 +189,6 @@
       <div class="flex items-center justify-between gap-3">
         <h2 class="text-xl font-extrabold tracking-tight text-white">History</h2>
         <div id="historyPeriodSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-panel p-1">
-          <button type="button" data-period="day" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Day</button>
           <button type="button" data-period="week" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Week</button>
           <button type="button" data-period="month" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Month</button>
         </div>
@@ -214,7 +203,6 @@
         <div class="mb-4 flex items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold tracking-tight text-white">Bankroll Curve</h2>
           <div id="curveRangeSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-void/80 p-1">
-            <button type="button" data-range="1d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">1D</button>
             <button type="button" data-range="7d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">7D</button>
             <button type="button" data-range="30d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">30D</button>
             <button type="button" data-range="all" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">ALL</button>
@@ -263,9 +251,15 @@
       NFL:    { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40', dot: '#10B981', name: 'NFL' },
       NBA:    { badge: 'bg-orange-500/20 text-orange-300 border-orange-400/40',    dot: '#F97316', name: 'NBA' },
       NHL:    { badge: 'bg-sky-500/20 text-sky-300 border-sky-400/40',             dot: '#38BDF8', name: 'NHL' },
+      MLB:    { badge: 'bg-blue-500/20 text-blue-300 border-blue-400/40',          dot: '#3B82F6', name: 'MLB' },
       SOCCER: { badge: 'bg-lime-500/20 text-lime-300 border-lime-400/40',          dot: '#84CC16', name: 'Soccer' },
+      TENNIS: { badge: 'bg-yellow-500/20 text-yellow-300 border-yellow-400/40',    dot: '#EAB308', name: 'Tennis' },
+      F1:     { badge: 'bg-red-500/20 text-red-300 border-red-400/40',             dot: '#EF4444', name: 'F1' },
       UFC:    { badge: 'bg-rose-500/20 text-rose-300 border-rose-400/40',          dot: '#F43F5E', name: 'UFC' },
-      BOXING: { badge: 'bg-amber-500/20 text-amber-300 border-amber-400/40',       dot: '#F59E0B', name: 'Boxing' }
+      BOXING: { badge: 'bg-amber-500/20 text-amber-300 border-amber-400/40',       dot: '#F59E0B', name: 'Boxing' },
+      GOLF:   { badge: 'bg-teal-500/20 text-teal-300 border-teal-400/40',          dot: '#14B8A6', name: 'Golf' },
+      NCAAF:  { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40', dot: '#10B981', name: 'NCAAF' },
+      NCAAB:  { badge: 'bg-orange-500/20 text-orange-300 border-orange-400/40',    dot: '#F97316', name: 'NCAAB' }
     };
 
     const TEAM_ASSETS = {
@@ -323,8 +317,10 @@
       sportFilter: 'ALL',
       sortBy: 'time_asc',
       search: '',
-      historyPeriod: 'day',
-      curveRange: '1d'
+      historyPeriod: 'week',
+      curveRange: 'all',
+      slateView: 'upcoming',
+      openHistoryKeys: new Set()
     };
 
     let curveChart = null;
@@ -369,6 +365,7 @@
     }
 
     function getGoogleStatsUrl(p) {
+      if (p.gameUrl && /^https?:\/\//i.test(p.gameUrl)) return p.gameUrl;
       const year = p.isoDate ? p.isoDate.slice(0, 4) : '2026';
       const query = `${p.away} vs ${p.home} ${p.sport} ${p.dateLabel} ${year} stats`;
       return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
@@ -403,7 +400,15 @@
         return `<span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-3 py-1 text-xs font-extrabold tracking-wide text-rose-300 ring-1 ring-inset ring-rose-500/40"><span class="h-2 w-2 rounded-full bg-rose-400 animate-pulse"></span>LIVE</span>`;
       }
 
-      return `<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3 py-1 text-xs font-extrabold tracking-wide text-amber-300 ring-1 ring-inset ring-amber-400/40">✓ DONE</span>`;
+      return `<span class="inline-flex items-center gap-1.5 rounded-full bg-slate-400/15 px-3 py-1 text-xs font-extrabold tracking-wide text-slate-300 ring-1 ring-inset ring-slate-400/30">FINISHED</span>`;
+    }
+
+    function isGameFinished(p) {
+      if (p.status !== 'pending') return true;
+      const start = new Date(p.startIso).getTime();
+      if (Number.isNaN(start)) return false;
+      const durationMs = p.sport === 'NFL' ? 3.5 * 3600000 : 2.75 * 3600000;
+      return (Date.now() - start) > durationMs;
     }
 
     function updateEstClock() {
@@ -519,8 +524,8 @@
         badge.className = 'rounded-full bg-white/[0.07] px-3 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10';
       }
 
-      document.getElementById('statInPlay').textContent = `$${m.pendingRisk.toLocaleString('en-US')}`;
-      document.getElementById('statOpenCount').textContent = `${m.pending} open`;
+      document.getElementById('statInPlay').textContent = `${m.pending}`;
+      document.getElementById('statOpenCount').textContent = `$${m.pendingRisk.toLocaleString('en-US')} wagered`;
 
       document.getElementById('statRecord').textContent = `${m.wins}-${m.losses}`;
       const wpEl = document.getElementById('statWinPct');
@@ -571,31 +576,30 @@
       renderSportSideNav();
 
       const activePicks = LEDGER_PICKS.filter(p => p.status === 'pending');
+      const todayGraded = LEDGER_PICKS.filter(p => p.status !== 'pending' && p.isoDate === LATEST_LEDGER_DATE);
       const q = uiState.search.trim().toLowerCase();
 
-      let list = activePicks.filter(p => {
+      const matchesFilter = p => {
         if (uiState.sportFilter !== 'ALL' && p.sport !== uiState.sportFilter) return false;
         if (q && !(p.pick.toLowerCase().includes(q) || p.away.toLowerCase().includes(q) || p.home.toLowerCase().includes(q))) return false;
         return true;
-      });
+      };
 
-      list.sort((a, b) => {
+      const sortPicks = arr => arr.sort((a, b) => {
         if (uiState.sortBy === 'stake_desc') return b.stake - a.stake || new Date(a.startIso) - new Date(b.startIso);
         if (uiState.sortBy === 'return_desc') return calcReturnPct(b.odds) - calcReturnPct(a.odds);
         if (uiState.sortBy === 'profit_desc') return calcProfit(b.odds, b.stake) - calcProfit(a.odds, a.stake);
         return new Date(a.startIso) - new Date(b.startIso) || b.stake - a.stake;
       });
 
-      const grid = document.getElementById('slateGrid');
-      if (list.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-3xl border border-dashed border-white/10 bg-panel/60 p-10 text-center">
-            <p class="text-sm font-bold text-slate-300">No open games found</p>
-          </div>`;
-        return;
-      }
+      const pendingFiltered = activePicks.filter(matchesFilter);
+      const liveOrUpcoming = sortPicks(pendingFiltered.filter(p => !isGameFinished(p)));
+      const finishedList = sortPicks([
+        ...pendingFiltered.filter(p => isGameFinished(p)),
+        ...todayGraded.filter(matchesFilter)
+      ]);
 
-      grid.innerHTML = list.map(p => {
+      const buildCardHtml = p => {
         const asset = getTeamAsset(p.pick);
         const sportStyle = SPORT_STYLE[p.sport] || SPORT_STYLE.NFL;
         const role = getMarketRole(p.odds);
@@ -612,7 +616,7 @@
         const borderCol = hexToRgba(asset.c1, 0.44);
 
         return `
-          <a href="${statsUrl}" target="_blank" rel="noopener noreferrer" title="Open Google game stats" class="bet-card group block rounded-3xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/60" style="background:${cardBg}; border: 1px solid ${borderCol};">
+          <a href="${statsUrl}" target="_blank" rel="noopener noreferrer" title="Open game matchup & box score" class="bet-card group block rounded-3xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/60" style="background:${cardBg}; border: 1px solid ${borderCol};">
             ${asset.logo ? `<img src="${asset.logo}" alt="" onerror="this.style.display='none'" class="logo-backdrop absolute -right-4 top-1/2 h-44 w-44 -translate-y-1/2 object-contain opacity-[0.26]" />` : ''}
 
             <div class="relative z-10 flex flex-col justify-between gap-4">
@@ -649,16 +653,44 @@
                   </div>
                   <div class="h-9 w-px bg-white/10"></div>
                   <div>
-                    <div class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-400">Win</div>
-                    <div class="text-xl font-extrabold text-emerald-400 sm:text-2xl leading-tight">+${fmtMoney(profit)}</div>
+                    <div class="font-sans text-[11px] font-bold uppercase tracking-wider text-slate-400">${(p.status === 'loss' || p.status === 'win') ? 'Net' : isGameFinished(p) ? 'Status' : 'Win'}</div>
+                    <div class="text-xl font-extrabold sm:text-2xl leading-tight ${p.status === 'loss' ? 'text-rose-400' : p.status === 'win' ? 'text-emerald-400' : isGameFinished(p) ? 'text-slate-300 font-sans text-base sm:text-lg' : 'text-emerald-400'}">${p.status === 'loss' ? fmtMoney(-p.stake, true) : p.status === 'win' ? '+' + fmtMoney(profit) : isGameFinished(p) ? 'Updating...' : '+' + fmtMoney(profit)}</div>
                   </div>
                 </div>
-                ${getLiveStatusBadge(p)}
+                ${p.status === 'win'
+                  ? `<div class="flex items-center gap-2.5">${p.finalScore ? `<span class="font-mono text-base sm:text-lg font-extrabold text-white">${p.finalScore}</span>` : ''}<span class="inline-flex items-center rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-extrabold tracking-wide text-emerald-300 ring-1 ring-inset ring-emerald-400/40">WIN</span></div>`
+                  : p.status === 'loss'
+                  ? `<div class="flex items-center gap-2.5">${p.finalScore ? `<span class="font-mono text-base sm:text-lg font-extrabold text-white">${p.finalScore}</span>` : ''}<span class="inline-flex items-center rounded-full bg-rose-500/20 px-3 py-1 text-xs font-extrabold tracking-wide text-rose-300 ring-1 ring-inset ring-rose-400/40">LOSS</span></div>`
+                  : getLiveStatusBadge(p)}
               </div>
             </div>
           </a>
         `;
-      }).join('');
+      };
+
+      const btnUp = document.getElementById('btnViewUpcoming');
+      const btnFin = document.getElementById('btnViewFinished');
+      if (btnUp && btnFin) {
+        btnUp.textContent = `Live & Upcoming (${liveOrUpcoming.length})`;
+        btnFin.textContent = `Finished (${finishedList.length})`;
+        btnUp.className = uiState.slateView === 'upcoming'
+          ? 'slate-view-btn rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-950 transition'
+          : 'slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
+        btnFin.className = uiState.slateView === 'finished'
+          ? 'slate-view-btn rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-950 transition'
+          : 'slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
+      }
+
+      const displayList = uiState.slateView === 'finished' ? finishedList : liveOrUpcoming;
+      const grid = document.getElementById('slateGrid');
+      if (displayList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-dashed border-white/10 bg-panel/60 p-10 text-center">
+            <p class="text-sm font-bold text-slate-300">${uiState.slateView === 'finished' ? 'No finished games for this filter' : 'No live or upcoming games left right now'}</p>
+          </div>`;
+      } else {
+        grid.innerHTML = displayList.map(buildCardHtml).join('');
+      }
     }
 
     function getPeriodKey(isoDate, period) {
@@ -707,16 +739,7 @@
         groups[key].push(p);
       });
 
-      container.innerHTML = Object.keys(groups).sort().reverse().map(key => {
-        const items = groups[key];
-        let w = 0, l = 0, pl = 0;
-        items.forEach(p => {
-          if (p.status === 'win') { w++; pl += calcProfit(p.odds, p.stake); }
-          else { l++; pl -= p.stake; }
-        });
-        const pct = ((w / Math.max(1, w + l)) * 100).toFixed(0);
-
-        const cardsHtml = items.map(p => {
+      const buildHistoryCard = p => {
           const isWin = p.status === 'win';
           const gamePL = isWin ? calcProfit(p.odds, p.stake) : -p.stake;
           const sp = SPORT_STYLE[p.sport] || SPORT_STYLE.NFL;
@@ -732,7 +755,7 @@
           `;
 
           return `
-            <a href="${statsUrl}" target="_blank" rel="noopener noreferrer" title="Open Google game stats" class="bet-card group block rounded-3xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/60" style="background:${cardBg}; border: 1px solid ${hexToRgba(glowColor, 0.34)};">
+            <a href="${statsUrl}" target="_blank" rel="noopener noreferrer" title="Open game matchup & box score" class="bet-card group block rounded-3xl p-5 sm:p-6 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400/60" style="background:${cardBg}; border: 1px solid ${hexToRgba(glowColor, 0.34)};">
               ${asset.logo ? `<img src="${asset.logo}" alt="" onerror="this.style.display='none'" class="logo-backdrop absolute -right-4 top-1/2 h-40 w-40 -translate-y-1/2 object-contain opacity-[0.22]" />` : ''}
               <div class="relative z-10 flex flex-col justify-between gap-4">
                 <!-- Top Row -->
@@ -781,23 +804,101 @@
               </div>
             </a>
           `;
+        
+      };
+
+      const calcGroupStats = list => {
+        let w = 0, l = 0, pl = 0, staked = 0;
+        list.forEach(p => {
+          staked += p.stake;
+          if (p.status === 'win') { w++; pl += calcProfit(p.odds, p.stake); }
+          else { l++; pl -= p.stake; }
+        });
+        const pct = ((w / Math.max(1, w + l)) * 100).toFixed(0);
+        const roi = staked > 0 ? ((pl / staked) * 100).toFixed(1) : '0.0';
+        return { w, l, pl, pct, roi };
+      };
+
+      container.innerHTML = Object.keys(groups).sort().reverse().map(key => {
+        const items = groups[key];
+        const st = calcGroupStats(items);
+
+        // Day view: render cards directly
+        if (uiState.historyPeriod === 'day') {
+          return `
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">${formatPeriodTitle(key, 'day')}</h3>
+                <div class="flex items-center gap-3 font-mono text-sm font-extrabold">
+                  <span class="text-slate-300">${st.w}-${st.l} <span class="text-slate-500">(${st.pct}%)</span></span>
+                  <span class="${st.pl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(st.pl, true)}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">${items.map(buildHistoryCard).join('')}</div>
+            </div>
+          `;
+        }
+
+        // Week view -> clickable Day dropdowns; Month view -> clickable Week dropdowns
+        const subPeriod = uiState.historyPeriod === 'week' ? 'day' : 'week';
+        const subGroups = {};
+        items.forEach(p => {
+          const subKey = getPeriodKey(p.isoDate, subPeriod);
+          if (!subGroups[subKey]) subGroups[subKey] = [];
+          subGroups[subKey].push(p);
+        });
+
+        const subRowsHtml = Object.keys(subGroups).sort().reverse().map(subKey => {
+          const subItems = subGroups[subKey];
+          const subSt = calcGroupStats(subItems);
+          const fullKey = `${uiState.historyPeriod}|${key}|${subKey}`;
+          const isOpen = uiState.openHistoryKeys.has(fullKey);
+          const subTitle = formatPeriodTitle(subKey, subPeriod);
+
+          return `
+            <div class="rounded-2xl border border-white/[0.08] bg-panel/75 overflow-hidden">
+              <button type="button" data-hist-key="${fullKey.replace(/"/g, '&quot;')}" class="hist-accordion-btn flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-white/[0.04]">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white/[0.06] text-xs font-bold text-slate-300">${isOpen ? '▾' : '▸'}</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-white">${subTitle}</div>
+                    <div class="text-xs font-medium text-slate-400">${subItems.length} settled ${subItems.length === 1 ? 'game' : 'games'} &bull; ${subSt.pct}% win rate &bull; ${subSt.roi >= 0 ? '+' : ''}${subSt.roi}% ROI</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-sm font-extrabold">
+                  <span class="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-xs text-slate-200">${subSt.w}-${subSt.l}</span>
+                  <span class="${subSt.pl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(subSt.pl, true)}</span>
+                </div>
+              </button>
+              <div class="${isOpen ? 'block' : 'hidden'} border-t border-white/[0.07] p-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">${subItems.map(buildHistoryCard).join('')}</div>
+              </div>
+            </div>
+          `;
         }).join('');
 
         return `
-          <div class="space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-panel/90 px-5 py-3.5">
-              <div class="flex items-center gap-3">
-                <h3 class="text-base sm:text-lg font-extrabold text-white">${formatPeriodTitle(key, uiState.historyPeriod)}</h3>
-                <span class="rounded-full bg-white/[0.07] px-2.5 py-0.5 font-mono text-xs font-bold text-slate-200">${w}-${l} (${pct}%)</span>
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">${formatPeriodTitle(key, uiState.historyPeriod)}</h3>
+              <div class="flex items-center gap-3 font-mono text-sm font-extrabold">
+                <span class="text-slate-300">${st.w}-${st.l} <span class="text-slate-500">(${st.pct}%)</span></span>
+                <span class="${st.pl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(st.pl, true)}</span>
               </div>
-              <span class="font-mono text-base sm:text-lg font-extrabold ${pl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtMoney(pl, true)}</span>
             </div>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              ${cardsHtml}
-            </div>
+            <div class="space-y-2.5">${subRowsHtml}</div>
           </div>
         `;
       }).join('');
+
+      container.querySelectorAll('.hist-accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.histKey;
+          if (uiState.openHistoryKeys.has(k)) uiState.openHistoryKeys.delete(k);
+          else uiState.openHistoryKeys.add(k);
+          renderHistory();
+        });
+      });
     }
 
     function renderPerformance(overall) {
@@ -1038,6 +1139,13 @@
         renderSlate();
       });
 
+      document.getElementById('slateViewSegment').addEventListener('click', e => {
+        const btn = e.target.closest('.slate-view-btn');
+        if (!btn) return;
+        uiState.slateView = btn.dataset.view;
+        renderSlate();
+      });
+
       document.getElementById('slateSort').addEventListener('change', e => {
         uiState.sortBy = e.target.value;
         renderSlate();
@@ -1057,23 +1165,7 @@
         renderPerformance(computeOverallMetrics());
       });
 
-      const sendBtn = document.getElementById('sendBtn');
-      const sendMenu = document.getElementById('sendMenu');
-      sendBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        sendMenu.classList.toggle('hidden');
-      });
-      document.addEventListener('click', () => sendMenu.classList.add('hidden'));
-      sendMenu.addEventListener('click', e => e.stopPropagation());
 
-      document.getElementById('copyTextBtn').addEventListener('click', () => {
-        sendMenu.classList.add('hidden');
-        copyScorecard();
-      });
-      document.getElementById('downloadFileBtn').addEventListener('click', () => {
-        sendMenu.classList.add('hidden');
-        downloadStandaloneHtml();
-      });
 
       renderHero(computeOverallMetrics());
       renderSlate();
@@ -1178,7 +1270,8 @@
             odds: Number(String(r.odds || 0).replace('+', '')),
             stake: Number(String(r.stake || 0).replace(/[$,]/g, '')),
             status: String(r.status || 'pending').trim().toLowerCase(),
-            finalScore: String(r.finalScore || '').trim() || null
+            finalScore: String(r.finalScore || '').trim() || null,
+            gameUrl: String(r.gameUrl || '').trim() || null
           })).filter(p => p.pick && !Number.isNaN(p.odds));
 
           if (parsed.length) {
