@@ -109,9 +109,9 @@
           <div class="flex items-center gap-2.5">
             <span class="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">Active Bankroll</span>
             <span class="h-1 w-1 rounded-full bg-slate-600"></span>
-            <span id="heroNetBadge" class="inline-flex items-center rounded-md bg-white/[0.06] px-2.5 py-0.5 font-mono text-xs font-bold text-slate-200 tabular-nums sm:text-sm">$0.00</span>
+            <span id="heroNetBadge" class="inline-flex items-center rounded-md bg-white/[0.06] px-2.5 py-0.5 font-mono text-xs font-bold text-slate-400 tabular-nums sm:text-sm">—</span>
           </div>
-          <div id="heroBankroll" class="mt-2 whitespace-nowrap font-mono text-[3.25rem] font-extrabold leading-[0.95] tracking-[-0.045em] text-white tabular-nums drop-shadow-[0_6px_28px_rgba(255,255,255,0.10)] sm:text-[3.75rem] lg:text-[4.25rem]">$1,009<span class="text-slate-400">.39</span></div>
+          <div id="heroBankroll" class="mt-2 whitespace-nowrap font-mono text-[3.25rem] font-extrabold leading-[0.95] tracking-[-0.045em] text-white tabular-nums drop-shadow-[0_6px_28px_rgba(255,255,255,0.10)] sm:text-[3.75rem] lg:text-[4.25rem]"><span class="text-slate-600">—</span></div>
         </div>
 
         <!-- Open Hairline KPI Strip -->
@@ -121,25 +121,25 @@
               <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
               Open Today
             </div>
-            <div id="statInPlay" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-amber-300 tabular-nums sm:text-[1.65rem]">0</div>
-            <div id="statOpenCount" class="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-400 tabular-nums">$0 wagered</div>
+            <div id="statInPlay" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-amber-300 tabular-nums sm:text-[1.65rem]">—</div>
+            <div id="statOpenCount" class="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-400 tabular-nums">—</div>
           </div>
 
           <div class="sm:px-5">
             <div class="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Record</div>
-            <div id="statRecord" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-white tabular-nums sm:text-[1.65rem]">0-0</div>
+            <div id="statRecord" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-white tabular-nums sm:text-[1.65rem]">—</div>
             <div id="statWinPct" class="mt-0.5 whitespace-nowrap font-mono text-xs font-bold text-emerald-400 tabular-nums">—</div>
           </div>
 
           <div class="sm:px-5">
             <div class="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">ROI</div>
-            <div id="statRoi" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-cyan-300 tabular-nums sm:text-[1.65rem]">0.0%</div>
-            <div id="statSettledCount" class="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-400 tabular-nums">0 settled</div>
+            <div id="statRoi" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-cyan-300 tabular-nums sm:text-[1.65rem]">—</div>
+            <div id="statSettledCount" class="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-400 tabular-nums">—</div>
           </div>
 
           <div class="sm:pl-5">
             <div class="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Reloads</div>
-            <div id="statBusts" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-emerald-400 tabular-nums sm:text-[1.65rem]">0</div>
+            <div id="statBusts" class="mt-1 font-mono text-2xl font-extrabold leading-tight tracking-tight text-emerald-400 tabular-nums sm:text-[1.65rem]">—</div>
             <div class="mt-0.5 whitespace-nowrap font-mono text-xs font-semibold text-slate-500">lost</div>
           </div>
         </div>
@@ -214,8 +214,11 @@
     <section id="view-performance" class="hidden space-y-5">
       <!-- Date-Based Continuous Bankroll Curve -->
       <div class="surface-panel rounded-2xl border border-white/[0.08] p-5 sm:p-6">
-        <div class="mb-4 flex items-center justify-between gap-2">
-          <h2 class="text-lg font-extrabold tracking-tight text-white">Bankroll Curve</h2>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight text-white">Bankroll Curve</h2>
+            <p id="curveSubtitle" class="mt-0.5 font-mono text-xs font-semibold text-slate-400"></p>
+          </div>
           <div id="curveRangeSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-void/80 p-1">
             <button type="button" data-range="1d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">1D</button>
             <button type="button" data-range="7d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">7D</button>
@@ -479,12 +482,32 @@
       }
     }
 
+    function getTodayEstIso() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/New_York',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date());
+        const y = parts.find(p => p.type === 'year')?.value;
+        const m = parts.find(p => p.type === 'month')?.value;
+        const d = parts.find(p => p.type === 'day')?.value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (e) {}
+      return LATEST_LEDGER_DATE;
+    }
+
+    function getRangeCutoffMs(range) {
+      const days = range === '7d' ? 7 : 30;
+      const anchor = new Date(LATEST_LEDGER_DATE + 'T12:00:00-05:00').getTime();
+      return anchor - (days - 1) * 86400000;
+    }
+
     function filterByRange(picks, range) {
       if (range === 'all') return picks;
       if (range === '1d') return picks.filter(p => p.isoDate === LATEST_LEDGER_DATE);
-      const days = range === '7d' ? 7 : 30;
-      const anchor = new Date(LATEST_LEDGER_DATE + 'T23:59:59-05:00').getTime();
-      const cutoff = anchor - days * 86400000;
+      const cutoff = getRangeCutoffMs(range);
       return picks.filter(p => new Date(p.isoDate + 'T12:00:00-05:00').getTime() >= cutoff);
     }
 
@@ -495,7 +518,12 @@
       let bankrollsLost = 0;
 
       // Build daily closing bankroll timeline (Date on X-axis!)
-      const dailyPoints = [{ isoDate: '2026-12-13', label: 'Dec 13 (Start)', value: STARTING_BANKROLL, reloaded: false }];
+      const firstGradedIso = LEDGER_PICKS
+        .filter(p => (p.status === 'win' || p.status === 'loss') && p.isoDate)
+        .map(p => p.isoDate)
+        .sort()[0] || '2026-12-13';
+      const firstStartLabel = new Date(firstGradedIso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const dailyPoints = [{ isoDate: firstGradedIso, label: `${firstStartLabel} (Start)`, value: STARTING_BANKROLL, reloaded: false, isStart: true }];
       const byDate = {};
 
       LEDGER_PICKS.forEach(p => {
@@ -530,7 +558,7 @@
         });
         const d = new Date(iso + 'T12:00:00');
         const shortDate = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-        dailyPoints.push({ isoDate: iso, label: shortDate, value: Number(activeBankroll.toFixed(2)), reloaded: dayReloaded });
+        dailyPoints.push({ isoDate: iso, label: shortDate, value: Number(activeBankroll.toFixed(2)), reloaded: dayReloaded, isStart: false });
       });
 
       const graded = wins + losses;
@@ -1005,21 +1033,23 @@
 
     function getCurvePointsForRange(dailyPoints, range) {
       if (range === '1d') {
-        const todayIdx = dailyPoints.findIndex(p => p.isoDate === LATEST_LEDGER_DATE && !p.label.includes('Start'));
-        const openVal = todayIdx > 0 ? dailyPoints[todayIdx - 1].value : STARTING_BANKROLL;
-        const settledToday = LEDGER_PICKS
+        // LATEST_LEDGER_DATE is the latest date with at least 1 graded game,
+        // so 1D stays on the previous day until the first intraday update moves today's balance.
+        const targetIdx = dailyPoints.findIndex(p => p.isoDate === LATEST_LEDGER_DATE && !p.isStart);
+        const openVal = targetIdx > 0 ? dailyPoints[targetIdx - 1].value : STARTING_BANKROLL;
+        const settledDay = LEDGER_PICKS
           .filter(p => p.isoDate === LATEST_LEDGER_DATE && (p.status === 'win' || p.status === 'loss'))
           .sort((a, b) => new Date(a.startIso || 0) - new Date(b.startIso || 0));
 
-        if (!settledToday.length) {
+        if (!settledDay.length) {
           return [
-            { isoDate: LATEST_LEDGER_DATE, label: 'Open', value: openVal, reloaded: false },
-            { isoDate: LATEST_LEDGER_DATE, label: 'Now', value: openVal, reloaded: false }
+            { isoDate: LATEST_LEDGER_DATE, label: 'Open', value: Number(openVal.toFixed(2)), reloaded: false },
+            { isoDate: LATEST_LEDGER_DATE, label: 'Now', value: Number(openVal.toFixed(2)), reloaded: false }
           ];
         }
 
         const waveMap = new Map();
-        settledToday.forEach(p => {
+        settledDay.forEach(p => {
           const startMs = new Date(p.startIso || `${p.isoDate}T13:00:00-05:00`).getTime();
           const durMs = getSportDurationMs(p.sport);
           const finDate = new Date(startMs + durMs);
@@ -1035,9 +1065,9 @@
         let running = openVal;
         const pts = [{ isoDate: LATEST_LEDGER_DATE, label: 'Open', value: Number(running.toFixed(2)), reloaded: false }];
 
-        if (waves.length === 1 && settledToday.length > 1) {
+        if (waves.length === 1 && settledDay.length > 1) {
           // If all settled games so far are in one single wave, step through them so the intraday curve shows movement
-          settledToday.forEach(p => {
+          settledDay.forEach(p => {
             const pl = p.status === 'win' ? calcProfit(p.odds, p.stake) : -p.stake;
             running += pl;
             let reloaded = false;
@@ -1067,8 +1097,27 @@
         }
         return pts;
       }
-      const filtered = filterByRange(dailyPoints, range);
-      return filtered.length >= 2 ? filtered : dailyPoints.slice(-2);
+
+      if (range === 'all') {
+        return dailyPoints.length >= 2 ? dailyPoints : dailyPoints.slice(-2);
+      }
+
+      // 7D / 30D: begin at the closing balance from the day immediately before the window
+      const cutoff = getRangeCutoffMs(range);
+      const firstInWindowIdx = dailyPoints.findIndex(
+        p => !p.isStart && new Date(p.isoDate + 'T12:00:00-05:00').getTime() >= cutoff
+      );
+      if (firstInWindowIdx === -1) {
+        return dailyPoints.length >= 2 ? dailyPoints.slice(-2) : dailyPoints;
+      }
+      const prevPoint = dailyPoints[Math.max(0, firstInWindowIdx - 1)];
+      const startAnchor = {
+        isoDate: prevPoint.isoDate,
+        label: prevPoint.isStart ? prevPoint.label : `${prevPoint.label} (Open)`,
+        value: prevPoint.value,
+        reloaded: false
+      };
+      return [startAnchor, ...dailyPoints.slice(firstInWindowIdx)];
     }
 
     function renderCurveChart(overall, tf) {
@@ -1081,6 +1130,25 @@
       const baseline = pts.length ? pts[0].value : STARTING_BANKROLL;
       const GREEN = '#10B981';
       const RED = '#F43F5E';
+
+      const subEl = document.getElementById('curveSubtitle');
+      if (subEl) {
+        if (uiState.curveRange === '1d') {
+          const dayLabel = new Date(LATEST_LEDGER_DATE + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          const isPrevDay = LATEST_LEDGER_DATE < getTodayEstIso();
+          subEl.textContent = `${dayLabel}${isPrevDay ? ' (Prev Day)' : ''} · Open ${fmtMoney(baseline)}`;
+        } else if (uiState.curveRange === '7d') {
+          subEl.textContent = `Last 7 Days · Start ${fmtMoney(baseline)}`;
+        } else if (uiState.curveRange === '30d') {
+          subEl.textContent = `Last 30 Days · Start ${fmtMoney(baseline)}`;
+        } else {
+          subEl.textContent = `All-Time · Start ${fmtMoney(baseline)}`;
+        }
+      }
+
+      const baselineTooltipLabel = uiState.curveRange === '1d'
+        ? `${fmtMoney(baseline)} Open`
+        : `${fmtMoney(baseline)} Start`;
 
       curveChart = new Chart(ctx, {
         type: 'line',
@@ -1119,7 +1187,7 @@
               tension: 0.25
             },
             {
-              label: fmtMoney(baseline),
+              label: baselineTooltipLabel,
               data: pts.map(() => baseline),
               borderColor: 'rgba(148, 163, 184, 0.28)',
               borderDash: [6, 6],
@@ -1142,14 +1210,23 @@
               padding: 12,
               bodyFont: { family: 'JetBrains Mono', size: 13, weight: '700' },
               callbacks: {
-                label: (item) => item.datasetIndex === 0 ? fmtMoney(item.parsed.y) : '$1,000.00 Start'
+                label: (item) => item.datasetIndex === 0 ? fmtMoney(item.parsed.y) : baselineTooltipLabel
               }
             }
           },
           scales: {
             x: { ticks: { color: '#94A3B8', font: { size: 12, weight: '700' } }, grid: { display: false } },
             y: {
-              ticks: { color: '#94A3B8', font: { family: 'JetBrains Mono', size: 12 }, callback: v => `$${Number(v).toLocaleString('en-US')}` },
+              ticks: {
+                color: '#94A3B8',
+                font: { family: 'JetBrains Mono', size: 12 },
+                callback: v => {
+                  const num = Number(v);
+                  return Number.isInteger(num)
+                    ? `$${num.toLocaleString('en-US')}`
+                    : `$${num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                }
+              },
               grid: { color: 'rgba(148, 163, 184, 0.08)' },
               border: { display: false }
             }
@@ -1299,10 +1376,43 @@
 
 
 
-      renderHero(computeOverallMetrics());
-      renderSlate();
+      const hasCached = hydrateFromLocalCache();
+      if (hasCached) {
+        renderHero(computeOverallMetrics());
+        renderSlate();
+      } else {
+        const grid = document.getElementById('slateGrid');
+        if (grid) {
+          grid.innerHTML = `<div class="col-span-full rounded-3xl border border-white/[0.06] bg-panel/60 p-10 text-center text-sm font-semibold text-slate-400">Loading live ledger...</div>`;
+        }
+      }
       switchTab('slate');
-      syncLiveGoogleSheet();
+      syncLiveGoogleSheet(hasCached);
+    }
+
+    const CACHE_KEY = 'geminiEdgeLiveCache_v1';
+
+    function hydrateFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const cached = JSON.parse(raw);
+        if (!cached || !Array.isArray(cached.picks) || !cached.picks.length) return false;
+        if (cached.teams && typeof cached.teams === 'object') {
+          Object.assign(TEAM_ASSETS, cached.teams);
+        }
+        LEDGER_PICKS = cached.picks;
+        if (cached.latestDate) LATEST_LEDGER_DATE = cached.latestDate;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveToLocalCache(picks, latestDate) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ picks, teams: TEAM_ASSETS, latestDate }));
+      } catch (e) {}
     }
 
 
@@ -1356,7 +1466,7 @@
       }).filter(obj => Object.values(obj).some(v => String(v).trim() !== ''));
     }
 
-    async function syncLiveGoogleSheet() {
+    async function syncLiveGoogleSheet(hasCached = false) {
       try {
         const [pickRows, teamRows] = await Promise.all([
           fetchLiveSheetTab('LedgerPicks'),
@@ -1415,6 +1525,7 @@
             } else if (allDates.length) {
               LATEST_LEDGER_DATE = allDates[allDates.length - 1];
             }
+            saveToLocalCache(parsed, LATEST_LEDGER_DATE);
             const m = computeOverallMetrics();
             renderHero(m);
             renderSlate();
@@ -1423,7 +1534,11 @@
           }
         }
       } catch (err) {
-        // Silently retain embedded baseline snapshot if offline or blocked
+        if (!hasCached) {
+          const m = computeOverallMetrics();
+          renderHero(m);
+          renderSlate();
+        }
       }
     }
 
