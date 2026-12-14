@@ -117,22 +117,22 @@
 
         <!-- Clean 4-Column Stat Block -->
         <div class="grid grid-cols-2 divide-x divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-void/55 backdrop-blur-md sm:grid-cols-4 sm:divide-y-0">
-          <div class="px-5 py-4">
+          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
             <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Open Today</div>
             <div id="statInPlay" class="mt-1 font-mono text-2xl font-extrabold text-amber-300 sm:text-3xl">$465</div>
             <div id="statOpenCount" class="mt-1 font-mono text-xs font-bold text-slate-400">12 open</div>
           </div>
-          <div class="px-5 py-4">
+          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
             <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Record</div>
             <div id="statRecord" class="mt-1 font-mono text-2xl font-extrabold text-white sm:text-3xl">5-3</div>
             <div id="statWinPct" class="mt-1 font-mono text-xs font-bold text-emerald-400">62.5%</div>
           </div>
-          <div class="px-5 py-4">
+          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
             <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">ROI</div>
             <div id="statRoi" class="mt-1 font-mono text-2xl font-extrabold text-rose-400 sm:text-3xl">-3.5%</div>
             <div id="statSettledCount" class="mt-1 font-mono text-xs font-bold text-slate-400">8 settled</div>
           </div>
-          <div class="px-5 py-4">
+          <div class="px-3.5 py-3.5 sm:px-5 sm:py-4">
             <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Reloads</div>
             <div id="statBusts" class="mt-1 font-mono text-2xl font-extrabold text-emerald-400 sm:text-3xl">0</div>
             <div class="mt-1 font-mono text-xs font-bold text-slate-400">Lost</div>
@@ -155,13 +155,13 @@
 
         <!-- Main Picks Column -->
         <div class="min-w-0 flex-1 space-y-4">
-          <div class="flex items-center justify-between gap-2.5">
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
-              <div id="slateViewSegment" class="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-panel p-1 shrink-0">
-                <button type="button" data-view="upcoming" id="btnViewUpcoming" class="slate-view-btn rounded-lg px-3 py-1.5 text-xs font-extrabold transition">Live &amp; Upcoming (0)</button>
-                <button type="button" data-view="finished" id="btnViewFinished" class="slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold transition">Finished (0)</button>
+              <div id="slateViewSegment" class="inline-flex w-full sm:w-auto items-center gap-1 rounded-xl border border-white/[0.08] bg-panel p-1 shrink-0">
+                <button type="button" data-view="upcoming" id="btnViewUpcoming" class="slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-extrabold transition touch-manipulation">Live &amp; Upcoming (0)</button>
+                <button type="button" data-view="finished" id="btnViewFinished" class="slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-bold transition touch-manipulation">Finished (0)</button>
               </div>
-              <div class="relative flex-1 min-w-[160px] max-w-xs">
+              <div class="relative flex-1 min-w-[160px] sm:max-w-xs">
                 <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
                 <input id="slateSearch" type="text" placeholder="Search team..." class="h-10 w-full rounded-xl border border-white/[0.08] bg-panel pl-10 pr-3 text-sm font-medium text-slate-100 placeholder-slate-500 focus:border-emerald-400/50 focus:outline-none" />
               </div>
@@ -203,6 +203,7 @@
         <div class="mb-4 flex items-center justify-between gap-2">
           <h2 class="text-lg font-extrabold tracking-tight text-white">Bankroll Curve</h2>
           <div id="curveRangeSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-void/80 p-1">
+            <button type="button" data-range="1d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">1D</button>
             <button type="button" data-range="7d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">7D</button>
             <button type="button" data-range="30d" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">30D</button>
             <button type="button" data-range="all" class="range-seg rounded-full px-3.5 py-1 text-xs font-bold transition">ALL</button>
@@ -298,11 +299,11 @@
       { id: 'nhl-1',  isoDate: '2026-12-13', startIso: '2026-12-13T13:00:00-05:00', dateLabel: 'Dec 13', timeET: '1:00 PM', sport: 'NHL', away: 'Boston Bruins',         home: 'Carolina Hurricanes',   pick: 'Carolina Hurricanes',  odds: -395, stake: 50, status: 'win',     finalScore: '4-1' },
 
       // Remaining 12 Open / Live / Upcoming Bets
-      { id: 'nba-1',  isoDate: '2026-12-13', startIso: '2026-12-13T15:00:00-05:00', dateLabel: 'Dec 13', timeET: '3:00 PM', sport: 'NBA', away: 'Boston Celtics',        home: 'Brooklyn Nets',         pick: 'Boston Celtics',       odds: -324, stake: 50, status: 'pending', finalScore: null },
-      { id: 'nba-2',  isoDate: '2026-12-13', startIso: '2026-12-13T15:30:00-05:00', dateLabel: 'Dec 13', timeET: '3:30 PM', sport: 'NBA', away: 'Toronto Raptors',       home: 'Oklahoma City Thunder', pick: 'Oklahoma City Thunder',odds: -197, stake: 35, status: 'pending', finalScore: null },
-      { id: 'nfl-10', isoDate: '2026-12-13', startIso: '2026-12-13T16:05:00-05:00', dateLabel: 'Dec 13', timeET: '4:05 PM', sport: 'NFL', away: 'LA Chargers',           home: 'Las Vegas Raiders',     pick: 'Las Vegas Raiders',    odds: -152, stake: 35, status: 'pending', finalScore: null },
-      { id: 'nfl-11', isoDate: '2026-12-13', startIso: '2026-12-13T16:25:00-05:00', dateLabel: 'Dec 13', timeET: '4:25 PM', sport: 'NFL', away: 'LA Rams',               home: 'San Francisco 49ers',   pick: 'San Francisco 49ers',  odds: -225, stake: 50, status: 'pending', finalScore: null },
-      { id: 'nba-3',  isoDate: '2026-12-13', startIso: '2026-12-13T17:00:00-05:00', dateLabel: 'Dec 13', timeET: '5:00 PM', sport: 'NBA', away: 'Detroit Pistons',       home: 'Indiana Pacers',        pick: 'Detroit Pistons',      odds: -101, stake: 35, status: 'pending', finalScore: null },
+      { id: 'nba-1',  isoDate: '2026-12-13', startIso: '2026-12-13T15:00:00-05:00', dateLabel: 'Dec 13', timeET: '3:00 PM', sport: 'NBA', away: 'Boston Celtics',        home: 'Brooklyn Nets',         pick: 'Boston Celtics',       odds: -324, stake: 50, status: 'win',     finalScore: '115-105' },
+      { id: 'nba-2',  isoDate: '2026-12-13', startIso: '2026-12-13T15:30:00-05:00', dateLabel: 'Dec 13', timeET: '3:30 PM', sport: 'NBA', away: 'Toronto Raptors',       home: 'Oklahoma City Thunder', pick: 'Oklahoma City Thunder',odds: -197, stake: 35, status: 'win',     finalScore: '116-110' },
+      { id: 'nfl-10', isoDate: '2026-12-13', startIso: '2026-12-13T16:05:00-05:00', dateLabel: 'Dec 13', timeET: '4:05 PM', sport: 'NFL', away: 'LA Chargers',           home: 'Las Vegas Raiders',     pick: 'Las Vegas Raiders',    odds: -152, stake: 35, status: 'loss',    finalScore: '18-41' },
+      { id: 'nfl-11', isoDate: '2026-12-13', startIso: '2026-12-13T16:25:00-05:00', dateLabel: 'Dec 13', timeET: '4:25 PM', sport: 'NFL', away: 'LA Rams',               home: 'San Francisco 49ers',   pick: 'San Francisco 49ers',  odds: -225, stake: 50, status: 'win',     finalScore: '27-12' },
+      { id: 'nba-3',  isoDate: '2026-12-13', startIso: '2026-12-13T17:00:00-05:00', dateLabel: 'Dec 13', timeET: '5:00 PM', sport: 'NBA', away: 'Detroit Pistons',       home: 'Indiana Pacers',        pick: 'Detroit Pistons',      odds: -101, stake: 35, status: 'loss',    finalScore: '108-122' },
       { id: 'nhl-2',  isoDate: '2026-12-13', startIso: '2026-12-13T18:00:00-05:00', dateLabel: 'Dec 13', timeET: '6:00 PM', sport: 'NHL', away: 'Columbus Blue Jackets', home: 'New York Rangers',      pick: 'New York Rangers',     odds: -142, stake: 35, status: 'pending', finalScore: null },
       { id: 'nba-5',  isoDate: '2026-12-13', startIso: '2026-12-13T19:00:00-05:00', dateLabel: 'Dec 13', timeET: '7:00 PM', sport: 'NBA', away: 'LA Clippers',           home: 'San Antonio Spurs',     pick: 'San Antonio Spurs',    odds: -279, stake: 50, status: 'pending', finalScore: null },
       { id: 'nhl-3',  isoDate: '2026-12-13', startIso: '2026-12-13T19:00:00-05:00', dateLabel: 'Dec 13', timeET: '7:00 PM', sport: 'NHL', away: 'Anaheim Ducks',         home: 'Toronto Maple Leafs',   pick: 'Toronto Maple Leafs',  odds: -130, stake: 35, status: 'pending', finalScore: null },
@@ -373,12 +374,33 @@
 
     const EXTERNAL_ARROW_SVG = `<svg class="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>`;
 
+    // Average game duration per sport + 20 minute buffer (runs 100% in browser, zero Gemini usage)
+    const SPORT_DURATION_MINS = {
+      NFL: 212,    // 3h 12m avg + 20m
+      NCAAF: 215,  // 3h 15m avg + 20m
+      NBA: 155,    // 2h 15m avg + 20m
+      NCAAB: 145,  // 2h 05m avg + 20m
+      NHL: 165,    // 2h 25m avg + 20m
+      MLB: 180,    // 2h 40m avg + 20m
+      SOCCER: 135, // 1h 55m avg + 20m
+      TENNIS: 140, // 2h 00m avg + 20m
+      F1: 125,     // 1h 45m avg + 20m
+      UFC: 80,     // 1h 00m avg + 20m
+      BOXING: 80,  // 1h 00m avg + 20m
+      GOLF: 320    // 5h 00m avg + 20m
+    };
+
+    function getSportDurationMs(sport) {
+      const mins = SPORT_DURATION_MINS[String(sport || '').toUpperCase()] || 165;
+      return mins * 60000;
+    }
+
     // Dynamic LIVE / Countdown / DONE status pill based on real-time clock vs startIso
     function getLiveStatusBadge(p) {
       const now = Date.now();
       const start = new Date(p.startIso).getTime();
       const diffMs = start - now;
-      const durationMs = p.sport === 'NFL' ? 3.5 * 3600000 : 2.75 * 3600000;
+      const durationMs = getSportDurationMs(p.sport);
 
       if (diffMs > 0) {
         const totalMins = Math.ceil(diffMs / 60000);
@@ -407,7 +429,7 @@
       if (p.status !== 'pending') return true;
       const start = new Date(p.startIso).getTime();
       if (Number.isNaN(start)) return false;
-      const durationMs = p.sport === 'NFL' ? 3.5 * 3600000 : 2.75 * 3600000;
+      const durationMs = getSportDurationMs(p.sport);
       return (Date.now() - start) > durationMs;
     }
 
@@ -543,15 +565,20 @@
     }
 
     function renderSportSideNav() {
-      const activePicks = LEDGER_PICKS.filter(p => p.status === 'pending');
-      const sports = [...new Set(activePicks.map(p => p.sport))];
+      const pool = uiState.slateView === 'finished'
+        ? LEDGER_PICKS.filter(p => (p.status === 'pending' && isGameFinished(p)) || (p.status !== 'pending' && p.isoDate === LATEST_LEDGER_DATE))
+        : LEDGER_PICKS.filter(p => p.status === 'pending' && !isGameFinished(p));
+      const sports = [...new Set(pool.map(p => p.sport))];
+      if (uiState.sportFilter !== 'ALL' && !sports.includes(uiState.sportFilter)) {
+        uiState.sportFilter = 'ALL';
+      }
       const nav = document.getElementById('sportSideNav');
 
       const items = [
-        { key: 'ALL', label: 'All Sports', count: activePicks.length, dot: '#F8FAFC' },
+        { key: 'ALL', label: 'All Sports', count: pool.length, dot: '#F8FAFC' },
         ...sports.map(sp => {
           const st = SPORT_STYLE[sp] || SPORT_STYLE.NFL;
-          return { key: sp, label: st.name, count: activePicks.filter(p => p.sport === sp).length, dot: st.dot };
+          return { key: sp, label: st.name, count: pool.filter(p => p.sport === sp).length, dot: st.dot };
         })
       ];
 
@@ -674,11 +701,11 @@
         btnUp.textContent = `Live & Upcoming (${liveOrUpcoming.length})`;
         btnFin.textContent = `Finished (${finishedList.length})`;
         btnUp.className = uiState.slateView === 'upcoming'
-          ? 'slate-view-btn rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-950 transition'
-          : 'slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
+          ? 'slate-view-btn flex-1 sm:flex-initial rounded-lg bg-white px-3 py-2 sm:py-1.5 text-xs font-extrabold text-slate-950 transition touch-manipulation'
+          : 'slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-bold text-slate-400 hover:text-white transition touch-manipulation';
         btnFin.className = uiState.slateView === 'finished'
-          ? 'slate-view-btn rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-950 transition'
-          : 'slate-view-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
+          ? 'slate-view-btn flex-1 sm:flex-initial rounded-lg bg-white px-3 py-2 sm:py-1.5 text-xs font-extrabold text-slate-950 transition touch-manipulation'
+          : 'slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-bold text-slate-400 hover:text-white transition touch-manipulation';
       }
 
       const displayList = uiState.slateView === 'finished' ? finishedList : liveOrUpcoming;
@@ -859,7 +886,9 @@
             <div class="rounded-2xl border border-white/[0.08] bg-panel/75 overflow-hidden">
               <button type="button" data-hist-key="${fullKey.replace(/"/g, '&quot;')}" class="hist-accordion-btn flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-white/[0.04]">
                 <div class="flex items-center gap-3">
-                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white/[0.06] text-xs font-bold text-slate-300">${isOpen ? '▾' : '▸'}</span>
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.08] text-slate-200 ring-1 ring-inset ring-white/10 transition">${isOpen
+                    ? '<svg class="h-5 w-5 text-emerald-300 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+                    : '<svg class="h-5 w-5 text-slate-300 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'}</span>
                   <div>
                     <div class="text-sm font-extrabold text-white">${subTitle}</div>
                     <div class="text-xs font-medium text-slate-400">${subItems.length} settled ${subItems.length === 1 ? 'game' : 'games'} &bull; ${subSt.pct}% win rate &bull; ${subSt.roi >= 0 ? '+' : ''}${subSt.roi}% ROI</div>
@@ -938,19 +967,67 @@
 
     function getCurvePointsForRange(dailyPoints, range) {
       if (range === '1d') {
-        const todayPts = dailyPoints.filter(p => p.isoDate === LATEST_LEDGER_DATE);
-        if (todayPts.length >= 2) return todayPts;
-        if (todayPts.length === 1) {
-          const idx = dailyPoints.indexOf(todayPts[0]);
-          const prevVal = idx > 0 ? dailyPoints[idx - 1].value : STARTING_BANKROLL;
-          const d = new Date(LATEST_LEDGER_DATE + 'T12:00:00');
-          const shortDate = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const todayIdx = dailyPoints.findIndex(p => p.isoDate === LATEST_LEDGER_DATE && !p.label.includes('Start'));
+        const openVal = todayIdx > 0 ? dailyPoints[todayIdx - 1].value : STARTING_BANKROLL;
+        const settledToday = LEDGER_PICKS
+          .filter(p => p.isoDate === LATEST_LEDGER_DATE && (p.status === 'win' || p.status === 'loss'))
+          .sort((a, b) => new Date(a.startIso || 0) - new Date(b.startIso || 0));
+
+        if (!settledToday.length) {
           return [
-            { isoDate: LATEST_LEDGER_DATE, label: `${shortDate} (Open)`, value: prevVal, reloaded: false },
-            todayPts[0]
+            { isoDate: LATEST_LEDGER_DATE, label: 'Open', value: openVal, reloaded: false },
+            { isoDate: LATEST_LEDGER_DATE, label: 'Now', value: openVal, reloaded: false }
           ];
         }
-        return dailyPoints.slice(-2);
+
+        const waveMap = new Map();
+        settledToday.forEach(p => {
+          const startMs = new Date(p.startIso || `${p.isoDate}T13:00:00-05:00`).getTime();
+          const durMs = getSportDurationMs(p.sport);
+          const finDate = new Date(startMs + durMs);
+          const finLabel = Number.isNaN(finDate.getTime())
+            ? (p.timeET || 'Final')
+            : new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', hour12: true }).format(finDate);
+          const key = `${finDate.getTime()}|${finLabel}`;
+          if (!waveMap.has(key)) waveMap.set(key, { ts: finDate.getTime(), label: finLabel, picks: [] });
+          waveMap.get(key).picks.push(p);
+        });
+
+        const waves = Array.from(waveMap.values()).sort((a, b) => a.ts - b.ts);
+        let running = openVal;
+        const pts = [{ isoDate: LATEST_LEDGER_DATE, label: 'Open', value: Number(running.toFixed(2)), reloaded: false }];
+
+        if (waves.length === 1 && settledToday.length > 1) {
+          // If all settled games so far are in one single wave, step through them so the intraday curve shows movement
+          settledToday.forEach(p => {
+            const pl = p.status === 'win' ? calcProfit(p.odds, p.stake) : -p.stake;
+            running += pl;
+            let reloaded = false;
+            if (running <= 0) { running = STARTING_BANKROLL; reloaded = true; }
+            pts.push({
+              isoDate: LATEST_LEDGER_DATE,
+              label: `${waves[0].label} (${p.pick.split(' ').slice(-1)[0]})`,
+              value: Number(running.toFixed(2)),
+              reloaded
+            });
+          });
+        } else {
+          waves.forEach(w => {
+            let reloaded = false;
+            w.picks.forEach(p => {
+              const pl = p.status === 'win' ? calcProfit(p.odds, p.stake) : -p.stake;
+              running += pl;
+              if (running <= 0) { running = STARTING_BANKROLL; reloaded = true; }
+            });
+            pts.push({
+              isoDate: LATEST_LEDGER_DATE,
+              label: w.label,
+              value: Number(running.toFixed(2)),
+              reloaded
+            });
+          });
+        }
+        return pts;
       }
       const filtered = filterByRange(dailyPoints, range);
       return filtered.length >= 2 ? filtered : dailyPoints.slice(-2);
@@ -962,14 +1039,10 @@
       if (curveChart) curveChart.destroy();
 
       const ctx = canvas.getContext('2d');
-      const isUp = tf.netPL >= 0;
-      const stroke = isUp ? '#10B981' : '#F43F5E';
-      const gradient = ctx.createLinearGradient(0, 0, 0, 270);
-      gradient.addColorStop(0, isUp ? 'rgba(16, 185, 129, 0.32)' : 'rgba(244, 63, 94, 0.28)');
-      gradient.addColorStop(0.7, isUp ? 'rgba(56, 189, 248, 0.06)' : 'rgba(244, 63, 94, 0.04)');
-      gradient.addColorStop(1, 'rgba(5, 7, 13, 0)');
-
       const pts = getCurvePointsForRange(overall.dailyPoints, uiState.curveRange);
+      const baseline = pts.length ? pts[0].value : STARTING_BANKROLL;
+      const GREEN = '#10B981';
+      const RED = '#F43F5E';
 
       curveChart = new Chart(ctx, {
         type: 'line',
@@ -979,20 +1052,30 @@
             {
               label: 'Bankroll',
               data: pts.map(p => p.value),
-              borderColor: stroke,
-              backgroundColor: gradient,
+              borderColor: GREEN,
               borderWidth: 3,
               pointRadius: pts.map(p => p.reloaded ? 7 : 5),
               pointHoverRadius: 8,
-              pointBackgroundColor: pts.map(p => p.reloaded ? '#F59E0B' : stroke),
+              pointBackgroundColor: pts.map(p => p.reloaded ? '#F59E0B' : (p.value >= baseline ? GREEN : RED)),
               pointBorderColor: '#05070D',
               pointBorderWidth: 2,
-              fill: true,
-              tension: 0.3
+              fill: {
+                target: { value: baseline },
+                above: 'rgba(16, 185, 129, 0.24)',
+                below: 'rgba(244, 63, 94, 0.24)'
+              },
+              segment: {
+                borderColor: c => {
+                  const y0 = c.p0.parsed.y;
+                  const y1 = c.p1.parsed.y;
+                  return ((y0 + y1) / 2) >= baseline ? GREEN : RED;
+                }
+              },
+              tension: 0.25
             },
             {
-              label: '$1,000',
-              data: pts.map(() => STARTING_BANKROLL),
+              label: fmtMoney(baseline),
+              data: pts.map(() => baseline),
               borderColor: 'rgba(148, 163, 184, 0.28)',
               borderDash: [6, 6],
               borderWidth: 1.5,
