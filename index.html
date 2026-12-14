@@ -161,10 +161,7 @@
                 <button type="button" data-view="upcoming" id="btnViewUpcoming" class="slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-extrabold transition touch-manipulation">Live &amp; Upcoming (0)</button>
                 <button type="button" data-view="finished" id="btnViewFinished" class="slate-view-btn flex-1 sm:flex-initial rounded-lg px-3 py-2 sm:py-1.5 text-xs font-bold transition touch-manipulation">Finished (0)</button>
               </div>
-              <div class="relative flex-1 min-w-[160px] sm:max-w-xs">
-                <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
-                <input id="slateSearch" type="text" placeholder="Search team..." class="h-10 w-full rounded-xl border border-white/[0.08] bg-panel pl-10 pr-3 text-sm font-medium text-slate-100 placeholder-slate-500 focus:border-emerald-400/50 focus:outline-none" />
-              </div>
+
             </div>
 
             <div class="relative w-full sm:w-auto shrink-0">
@@ -186,11 +183,23 @@
 
     <!-- ==================== TAB 2: OVERHAULED HISTORY ==================== -->
     <section id="view-history" class="hidden space-y-5">
-      <div class="flex items-center justify-between gap-3">
-        <h2 class="text-xl font-extrabold tracking-tight text-white">History</h2>
-        <div id="historyPeriodSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-panel p-1">
-          <button type="button" data-period="week" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Week</button>
-          <button type="button" data-period="month" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Month</button>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-xl font-extrabold tracking-tight text-white">History</h2>
+          <div id="historyPeriodSegment" class="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-panel p-1 sm:hidden">
+            <button type="button" data-period="week" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Week</button>
+            <button type="button" data-period="month" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Month</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"></i>
+            <input id="historySearch" type="text" placeholder="Search team or sport..." class="h-10 w-full rounded-xl border border-white/[0.08] bg-panel pl-10 pr-3 text-sm font-medium text-slate-100 placeholder-slate-500 focus:border-emerald-400/50 focus:outline-none" />
+          </div>
+          <div id="historyPeriodSegmentDesk" class="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-panel p-1 shrink-0">
+            <button type="button" data-period="week" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Week</button>
+            <button type="button" data-period="month" class="hist-seg rounded-full px-4 py-1.5 text-xs font-bold transition">Month</button>
+          </div>
         </div>
       </div>
       <div id="historyContent" class="space-y-6"></div>
@@ -604,11 +613,8 @@
 
       const activePicks = LEDGER_PICKS.filter(p => p.status === 'pending');
       const todayGraded = LEDGER_PICKS.filter(p => p.status !== 'pending' && p.isoDate === LATEST_LEDGER_DATE);
-      const q = uiState.search.trim().toLowerCase();
-
       const matchesFilter = p => {
         if (uiState.sportFilter !== 'ALL' && p.sport !== uiState.sportFilter) return false;
-        if (q && !(p.pick.toLowerCase().includes(q) || p.away.toLowerCase().includes(q) || p.home.toLowerCase().includes(q))) return false;
         return true;
       };
 
@@ -748,13 +754,22 @@
           : 'hist-seg rounded-full px-4 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition';
       });
 
-      const settled = LEDGER_PICKS.filter(p => p.status === 'win' || p.status === 'loss');
+      const q = (uiState.search || '').trim().toLowerCase();
+      const allSettled = LEDGER_PICKS.filter(p => p.status === 'win' || p.status === 'loss');
+      const settled = q
+        ? allSettled.filter(p =>
+            p.pick.toLowerCase().includes(q) ||
+            p.away.toLowerCase().includes(q) ||
+            p.home.toLowerCase().includes(q) ||
+            p.sport.toLowerCase().includes(q)
+          )
+        : allSettled;
       const container = document.getElementById('historyContent');
 
       if (settled.length === 0) {
         container.innerHTML = `
           <div class="titanium-hero rounded-3xl border border-white/[0.09] p-10 text-center">
-            <h3 class="text-lg font-extrabold text-white">No Settled Bets Yet</h3>
+            <h3 class="text-lg font-extrabold text-white">${q ? 'No Matching Games Found' : 'No Settled Bets Yet'}</h3>
           </div>`;
         return;
       }
@@ -879,7 +894,7 @@
           const subItems = subGroups[subKey];
           const subSt = calcGroupStats(subItems);
           const fullKey = `${uiState.historyPeriod}|${key}|${subKey}`;
-          const isOpen = uiState.openHistoryKeys.has(fullKey);
+          const isOpen = Boolean(q) || uiState.openHistoryKeys.has(fullKey);
           const subTitle = formatPeriodTitle(subKey, subPeriod);
 
           return `
@@ -1224,9 +1239,9 @@
         renderSlate();
       });
 
-      document.getElementById('slateSearch').addEventListener('input', e => {
+      document.getElementById('historySearch').addEventListener('input', e => {
         uiState.search = e.target.value;
-        renderSlate();
+        renderHistory();
       });
 
       document.getElementById('slateViewSegment').addEventListener('click', e => {
@@ -1241,11 +1256,15 @@
         renderSlate();
       });
 
-      document.getElementById('historyPeriodSegment').addEventListener('click', e => {
-        const btn = e.target.closest('.hist-seg');
-        if (!btn) return;
-        uiState.historyPeriod = btn.dataset.period;
-        renderHistory();
+      ['historyPeriodSegment', 'historyPeriodSegmentDesk'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', e => {
+          const btn = e.target.closest('.hist-seg');
+          if (!btn) return;
+          uiState.historyPeriod = btn.dataset.period;
+          renderHistory();
+        });
       });
 
       document.getElementById('curveRangeSegment').addEventListener('click', e => {
