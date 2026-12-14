@@ -107,11 +107,11 @@
         <!-- Primary Balance -->
         <div class="min-w-0">
           <div class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">Active Bankroll</span>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-slate-300">Active Bankroll</span>
             <span class="h-1 w-1 rounded-full bg-slate-600"></span>
-            <span id="heroNetBadge" class="inline-flex items-center rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-bold text-slate-200 tabular-nums">$0.00</span>
+            <span id="heroNetBadge" class="inline-flex items-center rounded-md bg-white/[0.06] px-2.5 py-0.5 font-mono text-xs font-bold text-slate-200 tabular-nums sm:text-sm">$0.00</span>
           </div>
-          <div id="heroBankroll" class="mt-2 font-mono text-[2.75rem] font-extrabold leading-none tracking-[-0.04em] text-white tabular-nums sm:text-[3.5rem]">$982<span class="text-slate-400">.76</span></div>
+          <div id="heroBankroll" class="mt-2 font-mono text-[3.5rem] font-extrabold leading-[0.95] tracking-[-0.045em] text-white tabular-nums drop-shadow-[0_6px_28px_rgba(255,255,255,0.10)] sm:text-[4.25rem] lg:text-[4.75rem]">$982<span class="text-slate-400">.76</span></div>
         </div>
 
         <!-- Open Hairline KPI Strip -->
@@ -571,11 +571,11 @@
       const badge = document.getElementById('heroNetBadge');
       badge.textContent = fmtMoney(m.trueNetPL, true);
       if (m.trueNetPL > 0.004) {
-        badge.className = 'inline-flex items-center rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs font-bold text-emerald-300 ring-1 ring-inset ring-emerald-500/25 tabular-nums';
+        badge.className = 'inline-flex items-center rounded-md bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-300 ring-1 ring-inset ring-emerald-500/25 tabular-nums sm:text-sm';
       } else if (m.trueNetPL < -0.004) {
-        badge.className = 'inline-flex items-center rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-xs font-bold text-rose-300 ring-1 ring-inset ring-rose-500/25 tabular-nums';
+        badge.className = 'inline-flex items-center rounded-md bg-rose-500/15 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-300 ring-1 ring-inset ring-rose-500/25 tabular-nums sm:text-sm';
       } else {
-        badge.className = 'inline-flex items-center rounded-md bg-white/[0.06] px-2 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10 tabular-nums';
+        badge.className = 'inline-flex items-center rounded-md bg-white/[0.06] px-2.5 py-0.5 font-mono text-xs font-bold text-slate-200 ring-1 ring-inset ring-white/10 tabular-nums sm:text-sm';
       }
 
       document.getElementById('statInPlay').textContent = `${m.pending}`;
