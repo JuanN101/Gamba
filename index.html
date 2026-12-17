@@ -663,6 +663,40 @@
       }).join('');
     }
 
+    function getCleanPickInfo(p) {
+      const rawPick = String(p.pick || '').trim();
+      let teamName = rawPick;
+      let betType = String(p.betType || '').trim();
+
+      // Fallback if a row still appends a spread/line suffix inside `pick`
+      if (!betType) {
+        const spreadMatch = rawPick.match(/^(.*?)\s+([+-]\d+(?:\.\d+)?)$/);
+        if (spreadMatch) {
+          teamName = spreadMatch[1].trim();
+          betType = (p.sport === 'NHL' ? 'Puck Line ' : 'Spread ') + spreadMatch[2];
+        } else {
+          betType = 'Moneyline';
+        }
+      } else {
+        const spreadMatch = rawPick.match(/^(.*?)\s+([+-]\d+(?:\.\d+)?)$/);
+        if (spreadMatch) teamName = spreadMatch[1].trim();
+      }
+
+      const isSpread = /spread|puck line|run line|[+-]\d/i.test(betType);
+      const isTotal = /^(over|under|o\/u|total)/i.test(betType);
+      const isDraw = /draw|dnb|to advance|3-way/i.test(betType);
+
+      const chipCls = isSpread
+        ? 'bg-sky-500/15 text-sky-200 ring-sky-400/35'
+        : isTotal
+        ? 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
+        : isDraw
+        ? 'bg-violet-500/15 text-violet-200 ring-violet-400/35'
+        : 'bg-white/[0.06] text-slate-300 ring-white/15';
+
+      return { teamName, betType, chipCls };
+    }
+
     function renderSlate() {
       renderSportSideNav();
 
@@ -684,11 +718,12 @@
       const finishedList = sortPicks(LEDGER_PICKS.filter(p => isInFinishedTab(p) && matchesFilter(p)));
 
       const buildCardHtml = p => {
-        const asset = getTeamAsset(p.pick);
+        const pickInfo = getCleanPickInfo(p);
+        const asset = getTeamAsset(pickInfo.teamName);
         const sportStyle = SPORT_STYLE[p.sport] || SPORT_STYLE.NFL;
         const role = getMarketRole(p.odds);
-        const opponent = p.pick === p.away ? p.home : p.away;
-        const isAway = p.pick === p.away;
+        const isAway = pickInfo.teamName === p.away;
+        const opponent = isAway ? p.home : p.away;
         const profit = calcProfit(p.odds, p.stake);
         const retPct = calcReturnPct(p.odds);
         const statsUrl = getGoogleStatsUrl(p, true);
@@ -719,8 +754,11 @@
               <!-- Pick Name & Odds -->
               <div class="flex items-end justify-between gap-3 pt-0.5">
                 <div class="min-w-0">
-                  <h3 class="truncate text-2xl font-extrabold tracking-tight text-white sm:text-[26px] leading-tight group-hover:text-emerald-50">${p.pick}</h3>
+                  <h3 class="truncate text-2xl font-extrabold tracking-tight text-white sm:text-[26px] leading-tight group-hover:text-emerald-50">${pickInfo.teamName}</h3>
                   <p class="mt-1 truncate text-sm font-semibold text-slate-300/85">${isAway ? '@' : 'vs'} ${opponent}</p>
+                  <div class="mt-1.5 flex items-center gap-1.5">
+                    <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wide ring-1 ring-inset ${pickInfo.chipCls}">${pickInfo.betType}</span>
+                  </div>
                 </div>
                 <div class="shrink-0 text-right">
                   <div class="font-mono text-2xl font-extrabold tracking-tight sm:text-[30px] leading-none ${p.odds > 0 ? 'text-emerald-300' : 'text-white'}">${fmtOdds(p.odds)}</div>
@@ -812,7 +850,8 @@
             p.pick.toLowerCase().includes(q) ||
             p.away.toLowerCase().includes(q) ||
             p.home.toLowerCase().includes(q) ||
-            p.sport.toLowerCase().includes(q)
+            p.sport.toLowerCase().includes(q) ||
+            (p.betType || '').toLowerCase().includes(q)
           )
         : allSettled;
       const container = document.getElementById('historyContent');
@@ -836,9 +875,10 @@
           const isWin = p.status === 'win';
           const gamePL = isWin ? calcProfit(p.odds, p.stake) : -p.stake;
           const sp = SPORT_STYLE[p.sport] || SPORT_STYLE.NFL;
-          const asset = getTeamAsset(p.pick);
-          const opp = p.pick === p.away ? p.home : p.away;
-          const isAway = p.pick === p.away;
+          const pickInfo = getCleanPickInfo(p);
+          const asset = getTeamAsset(pickInfo.teamName);
+          const isAway = pickInfo.teamName === p.away;
+          const opp = isAway ? p.home : p.away;
           const statsUrl = getGoogleStatsUrl(p);
 
           const glowColor = isWin ? '#10B981' : '#F43F5E';
@@ -865,8 +905,11 @@
                 <!-- Team & Prominent Scoreline -->
                 <div class="flex items-end justify-between gap-3">
                   <div class="min-w-0">
-                    <h4 class="truncate text-2xl font-extrabold tracking-tight text-white sm:text-[26px] leading-tight">${p.pick}</h4>
+                    <h4 class="truncate text-2xl font-extrabold tracking-tight text-white sm:text-[26px] leading-tight">${pickInfo.teamName}</h4>
                     <p class="mt-1 truncate text-sm font-semibold text-slate-300/85">${isAway ? '@' : 'vs'} ${opp}</p>
+                    <div class="mt-1.5 flex items-center gap-1.5">
+                      <span class="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wide ring-1 ring-inset ${pickInfo.chipCls}">${pickInfo.betType}</span>
+                    </div>
                   </div>
                   ${p.finalScore ? `
                     <div class="shrink-0 text-right">
@@ -1509,6 +1552,7 @@
             away: String(r.away || '').trim(),
             home: String(r.home || '').trim(),
             pick: String(r.pick || '').trim(),
+            betType: String(r.betType || '').trim(),
             odds: Number(String(r.odds || 0).replace('+', '')),
             stake: Number(String(r.stake || 0).replace(/[$,]/g, '')),
             status: String(r.status || 'pending').trim().toLowerCase(),
