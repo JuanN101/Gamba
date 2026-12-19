@@ -681,19 +681,29 @@
         const spreadMatch = rawPick.match(/^(.*?)\s+([+-]\d+(?:\.\d+)?)$/);
         if (spreadMatch) teamName = spreadMatch[1].trim();
       }
-
       const isSpread = /spread|puck line|run line|[+-]\d/i.test(betType);
-      const isTotal = /^(over|under|o\/u|total)/i.test(betType);
+      const isTeamTotal = /^team\s+(over|under|o\/u|total)/i.test(betType);
+      const isGameOver = /^(game\s+)?over\b/i.test(betType);
+      const isGameUnder = /^(game\s+)?under\b/i.test(betType);
+      const isTotal = /^(game\s+)?(over|under|o\/u|total)/i.test(betType);
       const isDraw = /draw|dnb|to advance|3-way/i.test(betType);
+      const isMoneyline = /moneyline|^ml$/i.test(betType);
 
       const chipCls = isSpread
         ? 'bg-sky-500/15 text-sky-200 ring-sky-400/35'
+        : isTeamTotal
+        ? 'bg-rose-500/15 text-rose-200 ring-rose-400/35'
+        : isGameOver
+        ? 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
+        : isGameUnder
+        ? 'bg-cyan-500/15 text-cyan-200 ring-cyan-400/35'
         : isTotal
         ? 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
         : isDraw
         ? 'bg-violet-500/15 text-violet-200 ring-violet-400/35'
+        : isMoneyline
+        ? 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/35'
         : 'bg-white/[0.06] text-slate-300 ring-white/15';
-
       return { teamName, betType, chipCls };
     }
 
