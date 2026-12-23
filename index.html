@@ -525,6 +525,7 @@
       const firstStartLabel = new Date(firstGradedIso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       const dailyPoints = [{ isoDate: firstGradedIso, label: `${firstStartLabel} (Start)`, value: STARTING_BANKROLL, reloaded: false, isStart: true }];
       const byDate = {};
+      const openingBalanceByDate = {};
 
       LEDGER_PICKS.forEach(p => {
         if (p.status === 'win' || p.status === 'loss') {
@@ -537,6 +538,7 @@
       });
 
       Object.keys(byDate).sort().forEach(iso => {
+        openingBalanceByDate[iso] = Number(activeBankroll.toFixed(2));
         let dayReloaded = false;
         byDate[iso].forEach(p => {
           riskedGraded += p.stake;
@@ -563,12 +565,14 @@
 
       const graded = wins + losses;
       const winRate = graded > 0 ? (wins / graded) * 100 : null;
-      const roi = riskedGraded > 0 ? (trueNetPL / riskedGraded) * 100 : 0;
+      const totalCapital = (bankrollsLost + 1) * STARTING_BANKROLL;
+      const roi = totalCapital > 0 ? (trueNetPL / totalCapital) * 100 : 0;
 
-      return { wins, losses, pending, graded, winRate, trueNetPL, activeBankroll, bankrollsLost, pendingRisk, roi, dailyPoints };
+      return { wins, losses, pending, graded, winRate, trueNetPL, activeBankroll, bankrollsLost, pendingRisk, roi, dailyPoints, openingBalanceByDate };
     }
 
-    function computeTimeframeMetrics(range) {
+    function computeTimeframeMetrics(range, overall) {
+      const ov = overall || computeOverallMetrics();
       const settled = filterByRange(LEDGER_PICKS.filter(p => p.status === 'win' || p.status === 'loss'), range);
       let netPL = 0, risked = 0, wins = 0, losses = 0;
       let bestWin = null, worstLoss = null;
@@ -587,8 +591,15 @@
         }
       });
 
-      const periodRoi = risked > 0 ? (netPL / risked) * 100 : 0;
-      return { netPL, risked, wins, losses, periodRoi, bestWin, worstLoss };
+      let periodStartBalance;
+      if (range === 'all') {
+        periodStartBalance = (ov.bankrollsLost + 1) * STARTING_BANKROLL;
+      } else {
+        const pts = getCurvePointsForRange(ov.dailyPoints, range);
+        periodStartBalance = pts.length ? pts[0].value : STARTING_BANKROLL;
+      }
+      const periodRoi = periodStartBalance > 0 ? (netPL / periodStartBalance) * 100 : 0;
+      return { netPL, risked, wins, losses, periodRoi, periodStartBalance, bestWin, worstLoss };
     }
 
     function renderHero(m) {
@@ -681,29 +692,19 @@
         const spreadMatch = rawPick.match(/^(.*?)\s+([+-]\d+(?:\.\d+)?)$/);
         if (spreadMatch) teamName = spreadMatch[1].trim();
       }
+
       const isSpread = /spread|puck line|run line|[+-]\d/i.test(betType);
-      const isTeamTotal = /^team\s+(over|under|o\/u|total)/i.test(betType);
-      const isGameOver = /^(game\s+)?over\b/i.test(betType);
-      const isGameUnder = /^(game\s+)?under\b/i.test(betType);
-      const isTotal = /^(game\s+)?(over|under|o\/u|total)/i.test(betType);
+      const isTotal = /^(over|under|o\/u|total)/i.test(betType);
       const isDraw = /draw|dnb|to advance|3-way/i.test(betType);
-      const isMoneyline = /moneyline|^ml$/i.test(betType);
 
       const chipCls = isSpread
         ? 'bg-sky-500/15 text-sky-200 ring-sky-400/35'
-        : isTeamTotal
-        ? 'bg-rose-500/15 text-rose-200 ring-rose-400/35'
-        : isGameOver
-        ? 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
-        : isGameUnder
-        ? 'bg-cyan-500/15 text-cyan-200 ring-cyan-400/35'
         : isTotal
         ? 'bg-amber-500/15 text-amber-200 ring-amber-400/35'
         : isDraw
         ? 'bg-violet-500/15 text-violet-200 ring-violet-400/35'
-        : isMoneyline
-        ? 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/35'
         : 'bg-white/[0.06] text-slate-300 ring-white/15';
+
       return { teamName, betType, chipCls };
     }
 
@@ -953,16 +954,22 @@
         
       };
 
+      const overallHist = computeOverallMetrics();
       const calcGroupStats = list => {
-        let w = 0, l = 0, pl = 0, staked = 0;
+        let w = 0, l = 0, pl = 0;
+        const dates = [];
         list.forEach(p => {
-          staked += p.stake;
+          if (p.isoDate) dates.push(p.isoDate);
           if (p.status === 'win') { w++; pl += calcProfit(p.odds, p.stake); }
           else { l++; pl -= p.stake; }
         });
         const pct = ((w / Math.max(1, w + l)) * 100).toFixed(0);
-        const roi = staked > 0 ? ((pl / staked) * 100).toFixed(1) : '0.0';
-        return { w, l, pl, pct, roi };
+        const earliestIso = dates.sort()[0];
+        const openBal = (earliestIso && overallHist.openingBalanceByDate[earliestIso] !== undefined)
+          ? overallHist.openingBalanceByDate[earliestIso]
+          : STARTING_BANKROLL;
+        const roiNum = openBal > 0 ? (pl / openBal) * 100 : 0;
+        return { w, l, pl, pct, roiNum, roi: roiNum.toFixed(1) };
       };
 
       container.innerHTML = Object.keys(groups).sort().reverse().map(key => {
@@ -1010,7 +1017,7 @@
                     : '<svg class="h-5 w-5 text-slate-300 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'}</span>
                   <div>
                     <div class="text-sm font-extrabold text-white">${subTitle}</div>
-                    <div class="text-xs font-medium text-slate-400">${subItems.length} settled ${subItems.length === 1 ? 'game' : 'games'} &bull; ${subSt.pct}% win rate &bull; ${subSt.roi >= 0 ? '+' : ''}${subSt.roi}% ROI</div>
+                    <div class="text-xs font-medium text-slate-400">${subItems.length} settled ${subItems.length === 1 ? 'game' : 'games'} &bull; ${subSt.pct}% win rate &bull; ${subSt.roiNum > 0 ? '+' : ''}${subSt.roi}% return</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-3 font-mono text-sm font-extrabold">
@@ -1057,7 +1064,7 @@
           : 'range-seg rounded-full px-3.5 py-1 text-xs font-bold text-slate-400 hover:text-white transition';
       });
 
-      const tf = computeTimeframeMetrics(uiState.curveRange);
+      const tf = computeTimeframeMetrics(uiState.curveRange, overall);
       const rangeLabels = { '1d': '1D Return', '7d': '7D Return', '30d': '30D Return', 'all': 'All-Time Return' };
       const rangeLabel = rangeLabels[uiState.curveRange] || 'Return';
 
